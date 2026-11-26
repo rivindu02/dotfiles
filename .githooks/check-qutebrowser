@@ -9,12 +9,16 @@ ROOT = Path(__file__).resolve().parent.parent
 reader_python = ROOT / ".config/qutebrowser/.reader-venv/bin/python"
 python = str(reader_python) if reader_python.is_file() else sys.executable
 tests = [
+    "test_qutebrowser_adblock_refresh.py",
+    "test_qutebrowser_captive_portal.py",
     "test_qutebrowser_webapps.py",
     "test_qutebrowser_command_enter.py",
     "test_qutebrowser_private_tabs.py",
+    "test_qutebrowser_webauth_ui.py",
     "test_qutebrowser_tools.py",
     "test_bitwarden_cancel.py",
     "test_bitwarden_security.py",
+    "test_bitwarden_passkey_launcher.py",
     "test_bitwarden_fill.py",
     "test_youtube_adskip.py",
     "test_qutebrowser_dark.py",

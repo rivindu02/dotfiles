@@ -12,7 +12,7 @@ import runpy
 import tempfile
 import struct
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 HELPER = ROOT / ".config/qutebrowser/pdf_viewer.py"
@@ -139,6 +139,18 @@ class PDFTests(unittest.TestCase):
         self.assertIn("'sha256-" + digest + "'", html)
         self.assertIn("'wasm-unsafe-eval'", html)
         self.assertNotIn("'unsafe-inline'", html)
+
+    def test_viewer_resize_observer_message_is_hidden(self):
+        from qutebrowser.browser import shared
+        from qutebrowser.utils import usertypes
+        message = "ResizeObserver loop completed with undelivered notifications."
+        source = pdfjs.get_main_url("sample.pdf", QUrl("https://example.test/sample.pdf"))
+        shown = Mock()
+        with patch.dict(shared._JS_LOGMAP_MESSAGE, {usertypes.JsLogLevel.error: shown}):
+            shared.javascript_log_message(usertypes.JsLogLevel.error, source.toString(), 0, message)
+            shown.assert_not_called()
+            shared.javascript_log_message(usertypes.JsLogLevel.error, source.toString(), 0, "other")
+            shown.assert_called_once()
 
     def test_full_internal_viewer_loads_styles_modules_and_pdf(self):
         url = pdfjs.get_main_url("sample.pdf", QUrl("https://example.test/sample.pdf"))

@@ -30,6 +30,9 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 os.environ["QT_QPA_PLATFORMTHEME"] = ""
 os.environ["QT_STYLE_OVERRIDE"] = "Fusion"
 
+# config.py sources webauth_ui.py, which imports QtWebEngineWidgets indirectly.
+# Like the real browser's earlyinit, import it before creating QApplication.
+from qutebrowser.qt import webenginewidgets  # noqa: F401
 from qutebrowser.qt.widgets import QApplication, QTabWidget, QWidget
 from qutebrowser.config import config, configcache, configdata, configfiles
 from qutebrowser.mainwindow import tabwidget

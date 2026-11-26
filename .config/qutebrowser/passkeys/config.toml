@@ -1,0 +1,14 @@
+# Account details are added to a private copy by `rosec provider add`.
+[service]
+fido2 = true
+ssh_fuse = false
+totp_fuse = false
+wasm_verify = "required"
+
+[autolock]
+on_logout = true
+on_session_lock = true
+idle_timeout_minutes = 15
+
+[prompt]
+backend = "builtin"

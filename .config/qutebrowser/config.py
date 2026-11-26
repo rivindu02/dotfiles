@@ -251,12 +251,22 @@ config.bind(
 # The viewer still offers a download button. :open ~/path/file.html shows local
 # HTML, but relative assets are blocked by the file-access policy above.
 c.content.pdfjs = True
+# PDF.js resizing can defer observer notifications to the next frame. Keep
+# that specific layout message out of the UI while retaining other errors.
+c.content.javascript.log_message.excludes["qute://pdfjs/web/viewer.html*"] = [
+    "ResizeObserver loop completed with undelivered notifications."
+]
 # PDF.js 6 needs a startup-script CSP hash and WeakMap/math compatibility shims.
 from pathlib import Path
 import shlex
 
 config.source(str(Path(__file__).resolve().with_name("pdf_viewer.py")))
 config.source(str(Path(__file__).resolve().with_name("private_tabs.py")))
+config.source(str(Path(__file__).resolve().with_name("webauth_ui.py")))
+config.source(str(Path(__file__).resolve().with_name("captive_portal.py")))
+config.source(str(Path(__file__).resolve().with_name("adblock_refresh.py")))
+passkey_manager = Path(__file__).resolve().parent / "passkeys" / "manage.py"
+c.aliases["passkey-unlock"] = "spawn python3 " + shlex.quote(str(passkey_manager)) + " unlock-gui"
 
 # Optional browser tools. Comma-prefixed keys preserve the normal bindings.
 # Reader mode uses the local Python environment (or python-readability-lxml).
@@ -276,8 +286,9 @@ for mode in ("normal", "caret"):
     config.bind(",T", browser_tools + " translate --selection", mode=mode)
 config.bind(",m", "spawn --detach mpv -- {url}")
 config.bind(",M", "hint links spawn --detach mpv -- {hint-url}")
-config.bind(",v", "spawn --verbose yt-dlp --no-playlist -P /home/rivindu02/Downloads -- {url}")
-config.bind(",V", "hint links spawn --verbose yt-dlp --no-playlist -P /home/rivindu02/Downloads -- {hint-url}")
+video_dir = shlex.quote(str(Path.home() / "Downloads"))
+config.bind(",v", "spawn --verbose yt-dlp --no-playlist -P " + video_dir + " -- {url}")
+config.bind(",V", "hint links spawn --verbose yt-dlp --no-playlist -P " + video_dir + " -- {hint-url}")
 # Report early launch errors and request a visible window, including when
 # Brave already has background/app windows. The userscript detaches safely.
 config.bind(",b", browser_tools + " brave")
@@ -285,6 +296,7 @@ config.bind(",b", browser_tools + " brave")
 # Preserve the built-in aliases (including :wq) and any saved user aliases.
 browser_aliases = dict(c.aliases)
 browser_aliases.update({
+    "portal": "open -t http://ping.archlinux.org/nm-check.txt",
     "downloads": browser_tools + " downloads",
     "reader": browser_tools + " reader",
     "translate": browser_tools + " translate",

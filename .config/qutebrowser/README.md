@@ -11,6 +11,19 @@ helper provides the private-window color separately from the shared tab theme.
 Run `:config-source` after editing. Comma shortcuts are sequences in normal
 mode: press comma, release it, then the listed letter. Uppercase needs Shift.
 
+On `UoM_Wireless`, a helper checks for the captive portal after startup and
+every 30 seconds while a normal window is open. It opens UoM's HTTPS login in
+a new tab once per detected login session. An existing login tab is refreshed
+and brought to the front when login is needed again. If you close the login
+tab without signing in, it opens again after five minutes;
+private windows do not trigger checks. Only the connectivity probe uses HTTP;
+normal searches and certificate validation retain their usual settings.
+Use `:portal` to open an HTTP probe manually on UoM or another captive network.
+
+qutebrowser does not refresh its ad-block lists by itself. `adblock_refresh.py`
+runs `:adblock-update` once, 15 seconds after startup, when the cached host
+list is more than a week old or missing. Run `:adblock-update` to refresh now.
+
 ## Everyday features
 
 | Shortcut | Action |
@@ -81,6 +94,8 @@ pressing Enter may be required; these website URL parameters can change.
   The internal `qute://pdfjs/*` pages have a local-resource exception so the
   viewer can load its CSS, modules, and worker. Ordinary local HTML stays blocked.
   After changing this helper, run `:config-source` and reload the PDF tab.
+  The viewer's `ResizeObserver loop completed with undelivered notifications.`
+  message is excluded from UI alerts; other JavaScript errors still appear.
 - **Webpage dark mode:** Off by default. Websites use their own appearance,
   browser-default color preference and page background. Press `,d` to opt a site
   into Gruvbox, and again to restore its default appearance. Choices persist per
@@ -150,10 +165,32 @@ The [official userscripts list](https://github.com/qutebrowser/qutebrowser/blob/
 provides the downloads/reader ideas; translation follows
 [Qute-Translate](https://github.com/AckslD/Qute-Translate) with URL encoding.
 
+## Bitwarden passkeys
+
+An experimental [rosec-based setup](passkeys/README.md) is prepared for using
+existing Bitwarden passkeys through a virtual security key inside qutebrowser.
+It runs on its own bus alongside GNOME Keyring. The provider packages are
+installed, Bitwarden authentication succeeded, and the virtual key is present.
+`webauth_ui.py` supplies missing Qt account/PIN/failure dialogs and, for
+`github.com`, a document-start workaround for the upstream
+`getClientCapabilities()` hang (qutebrowser issue 8930) that otherwise stalls
+GitHub before any authenticator request. Reload with `:config-source`. If a
+sign-in waits, `:webauth-diag` reports the capability workaround state and
+whether the page reached `credentials.get()`, and `:webauth-status` reports this
+tab's native interaction-UI count/state. The helper uses private qutebrowser
+internals: after an upgrade, if `:webauth-status` reports no handler, check
+`:messages` for "WebAuthn UI could not attach"; the
+[CLI diagnostic](passkeys/README.md) checks the provider/device separately.
+Actual GitHub login remains unverified.
+The normal Bitwarden shortcuts still fill passwords only; passkey ceremonies
+use the website's native sign-in prompt after the separate provider is running.
+The [task plan](BITWARDEN-PASSKEY-TODO.md) and
+[feasibility report](BITWARDEN-PASSKEY-FEASIBILITY.md) retain the acceptance work.
+
 ## Checks after upgrades
 
 The current helpers have been checked against qutebrowser 3.7.0 and QtWebEngine
-6.11.3. `pdf_viewer.py`, `private_tabs.py`, and `command_enter.py` use private
+6.11.3. `pdf_viewer.py`, `private_tabs.py`, `webauth_ui.py`, and `command_enter.py` use private
 upstream APIs; review those integrations on every upgrade. The bundled Dark
 Reader 4.9.134 is old and runs in the main JavaScript world; keep its license
 and rerun the dark-mode tests when re-vendoring it. It initializes only on
