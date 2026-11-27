@@ -1,11 +1,14 @@
 """Keep PDF.js 6 compatible with qutebrowser's viewer and QtWebEngine."""
 
 import base64
+import functools
 import hashlib
 from pathlib import Path
 import re
 
-from qutebrowser.browser import pdfjs
+from qutebrowser.browser import downloads, pdfjs
+from qutebrowser.qt.core import QUrl, QUrlQuery
+from qutebrowser.utils import javascript, log, objreg, urlutils
 
 
 # qutebrowser 3.7 supplies Map upsert methods, but PDF.js 6.5 also uses
@@ -89,3 +92,81 @@ def generate_pdfjs_page(filename, url):
 # :config-source must replace the wrapper rather than nest wrappers on reload.
 generate_pdfjs_page._qute_original = _original
 pdfjs.generate_pdfjs_page = generate_pdfjs_page
+
+
+# qutebrowser saves each PDF as tmpXXXXXXXX_<name>.pdf and PDF.js titles the
+# tab from that path. Give PDF.js the original name as its display URL; the
+# viewer still loads the temporary file.
+_original_script = getattr(pdfjs._generate_pdfjs_script, "_qute_original", pdfjs._generate_pdfjs_script)
+_temp_prefix = re.compile(r"^tmp[a-z0-9_]{8}_")
+
+
+def _pdfjs_file_url(filename):
+    url = QUrl("qute://pdfjs/file")
+    query = QUrlQuery()
+    query.addQueryItem("filename", filename)
+    url.setQuery(query)
+    return javascript.to_js(url.toString(urlutils.FormatOption.ENCODED))
+
+
+def generate_pdfjs_script(filename):
+    script = _original_script(filename)
+    display_name = _temp_prefix.sub("", filename)
+    if display_name == filename:
+        return script
+    return script.replace(
+        "originalUrl: " + _pdfjs_file_url(filename),
+        "originalUrl: " + _pdfjs_file_url(display_name),
+    )
+
+
+generate_pdfjs_script._qute_original = _original_script
+pdfjs._generate_pdfjs_script = generate_pdfjs_script
+
+
+# A PDF link opened in a new tab leaves that tab blank: the navigation becomes
+# a download, and qutebrowser opens PDF.js in another tab. Reuse the blank tab
+# that requested the PDF; otherwise open a new tab as before. Sites such as
+# Moodle redirect to the file, so the requested URL may not be the PDF URL:
+# then reuse the current blank tab, or else the last blank tab.
+# _on_pdfjs_requested is a Qt slot: PyQt keeps calling the original even if the
+# class attribute is replaced, so rewire each download's signal instead.
+_original_init_item = getattr(
+    downloads.AbstractDownloadManager._init_item, "_qute_original",
+    downloads.AbstractDownloadManager._init_item,
+)
+
+
+def _on_pdfjs_requested(self, filename, original_url):
+    tabbed_browser = objreg.get("tabbed-browser", scope="window", window="last-focused")
+    # An aborted navigation can leave the link in url(), but no history entry
+    # with a valid URL. Session saving skips such entries the same way.
+    blank = [
+        tab for tab in tabbed_browser.widgets()
+        if not any(item.url().isValid() for item in tab.history)
+        or tab.url().isEmpty() or tab.url().toString() == "about:blank"
+    ]
+    matching = [tab for tab in blank if tab.url(requested=True) == original_url]
+    current = tabbed_browser.widget.currentWidget()
+    if matching:
+        target = matching[0]
+    elif current in blank:
+        target = current
+    elif blank:
+        target = blank[-1]
+    else:
+        self._on_pdfjs_requested(filename, original_url)
+        return
+    log.downloads.debug(f"Opening PDF.js in blank tab {target.tab_id} for {original_url.toDisplayString()}")
+    target.load_url(pdfjs.get_main_url(filename, original_url))
+    tabbed_browser.widget.setCurrentWidget(target)
+
+
+def _init_item(self, download, *args, **kwargs):
+    _original_init_item(self, download, *args, **kwargs)
+    download.pdfjs_requested.disconnect()
+    download.pdfjs_requested.connect(functools.partial(_on_pdfjs_requested, self))
+
+
+_init_item._qute_original = _original_init_item
+downloads.AbstractDownloadManager._init_item = _init_item

@@ -93,6 +93,9 @@ pressing Enter may be required; these website URL parameters can change.
   lacks that API. Keep `pdf-math-polyfill.js` alongside `pdf_viewer.py`.
   Internal `qute://*/*` pages have a local-resource exception so the viewer
   can load its CSS, modules, and worker. Ordinary local HTML stays blocked.
+  The helper also titles PDF tabs with the original file name instead of
+  qutebrowser's `tmpXXXXXXXX_` temporary name, and shows a PDF opened in a new
+  tab in that tab instead of leaving it blank.
   After changing this helper, run `:config-source` and reload the PDF tab.
   The viewer's `ResizeObserver loop completed with undelivered notifications.`
   message is excluded from UI alerts; other JavaScript errors still appear.
