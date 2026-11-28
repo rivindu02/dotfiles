@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -10,6 +12,7 @@ from unittest.mock import Mock, patch
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from qutebrowser.components import adblockcommands
+from qutebrowser.config import config as qute_config
 from qutebrowser.utils import standarddir
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +26,7 @@ class AdblockRefreshTests(unittest.TestCase):
         patcher = patch.dict(standarddir._locations, {standarddir._Location.data: self.data.name})
         patcher.start()
         self.addCleanup(patcher.stop)
-        adblockcommands.__dict__.pop("_qute_refresh_scheduled", None)
+        qute_config.__dict__.pop("_qute_refresh_scheduled", None)
         self.hosts = Path(self.data.name) / "blocked-hosts"
 
     def load(self):
@@ -37,12 +40,24 @@ class AdblockRefreshTests(unittest.TestCase):
         _ns, single_shot = self.load()
         single_shot.assert_not_called()
 
-        adblockcommands.__dict__.pop("_qute_refresh_scheduled", None)
+        qute_config.__dict__.pop("_qute_refresh_scheduled", None)
         self.hosts.write_text("")
         old = time.time() - 8 * 24 * 60 * 60
         os.utime(self.hosts, (old, old))
         _ns, single_shot = self.load()
         single_shot.assert_called_once()
+
+    def test_loading_does_not_import_components(self):
+        # qutebrowser drops modules imported by config.py, then imports the
+        # components itself. An early import registers :adblock-update twice.
+        code = (
+            "import runpy, sys; runpy.run_path(sys.argv[1]); "
+            "bad = [m for m in sys.modules if m.startswith('qutebrowser.components')]; "
+            "sys.exit(1 if bad else 0)"
+        )
+        env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
+        result = subprocess.run([sys.executable, "-c", code, str(HELPER)], env=env, check=False)
+        self.assertEqual(result.returncode, 0)
 
     def test_fresh_lists_do_not_refresh(self):
         self.hosts.write_text("")
