@@ -3,7 +3,7 @@ local map = vim.keymap.set
 -- keymap selected text without loosing what already yank ed
 map("x", "p", [["_dP]], { desc = "Paste over selection without losing yanked text"})
 -- Delete text without saving it to any registers
-map({"n", "v"}, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+map({"n", "v"}, "<leader>D", [["_d]], { desc = "Delete without yanking" })
 
 -- UI Toggles & General Utilities
 

@@ -58,7 +58,7 @@ return {
         { "<leader>G", function() Snacks.lazygit() end,          desc = "Lazygit" },
         { "<leader>go", function() Snacks.gitbrowse() end,        desc = "Git Browse", mode = { "n", "v" } },
         { "<c-/>", "<cmd>terminal<CR>", desc = "Toggle Terminal" },
-        { "<leader>n",  function() Snacks.notifier.show_history() end, desc = "Notification History" },
+        { "<leader>N",  function() Snacks.notifier.show_history() end, desc = "Notification History" },
         { "<leader>bd", function() Snacks.bufdelete() end,        desc = "Delete Buffer" },
         { "]]", function() Snacks.words.jump(vim.v.count1) end,   desc = "Next Reference" },
         { "[[", function() Snacks.words.jump(-vim.v.count1) end,  desc = "Prev Reference" },
