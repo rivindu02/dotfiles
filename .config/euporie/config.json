@@ -1,0 +1,5 @@
+{
+  "multiplexer_passthrough": true,
+  "graphics": "kitty-unicode",
+  "force_graphics": true
+}

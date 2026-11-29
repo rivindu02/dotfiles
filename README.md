@@ -41,6 +41,11 @@ git config core.hooksPath .githooks
 git config filter.swaync-strip.clean "python3 .githooks/swaync-strip.py"
 git config filter.swaync-strip.smudge cat
 git config filter.swaync-strip.required true
+
+# Keep euporie's recent notebook paths out of commits (euporie config.json)
+git config filter.euporie-strip.clean "python3 .githooks/euporie-strip.py"
+git config filter.euporie-strip.smudge cat
+git config filter.euporie-strip.required true
 ```
 
 The calendar/weather clean filter requires Python 3 and the Git settings above
