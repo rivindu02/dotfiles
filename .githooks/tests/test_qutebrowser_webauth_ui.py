@@ -338,6 +338,18 @@ setTimeout(()=>{
         subprocess.run([shutil.which("node"), "-e", code], check=True, timeout=5,
                        capture_output=True, text=True)
 
+    def test_waiting_state_offers_bitwarden_unlock(self):
+        request, dialog = self.dialog(State.NotStarted)
+        self.assertFalse(dialog.unlock_button.isHidden())
+        self.assertIn("locked", dialog.explanation.text())
+        with patch.object(NS["QProcess"], "startDetached") as start:
+            dialog.unlock_button.click()
+        start.assert_called_once_with(
+            "python3", [str(NS["PASSKEY_MANAGER"]), "unlock-gui"])
+        self.assertTrue(NS["PASSKEY_MANAGER"].is_file())
+        request.advance(State.FinishTokenCollection)
+        self.assertTrue(dialog.unlock_button.isHidden())
+
     def test_finish_token_collection_points_at_provider_window(self):
         request, dialog = self.dialog(State.NotStarted)
         request.advance(State.FinishTokenCollection)

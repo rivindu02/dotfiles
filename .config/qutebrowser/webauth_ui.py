@@ -16,17 +16,21 @@ stay with QtWebEngine and the security-key provider.
 
 import collections
 import json
+from pathlib import Path
 
 from qutebrowser.browser.webengine import webenginetab
 from qutebrowser.api import cmdutils, message
 from qutebrowser.misc import objects
 from qutebrowser.qt import sip
-from qutebrowser.qt.core import QObject, Qt
+from qutebrowser.qt.core import QObject, QProcess, Qt
 from qutebrowser.qt.webenginecore import QWebEngineScript
 from qutebrowser.qt.widgets import (
     QDialog, QLabel, QLineEdit, QListWidget, QPushButton, QVBoxLayout,
 )
 from qutebrowser.utils import log, objreg, usertypes
+
+# Same helper as the :passkey-unlock alias in config.py.
+PASSKEY_MANAGER = Path(__file__).resolve().parent / "passkeys" / "manage.py"
 
 # Origins where the capability workaround runs. The upstream bug affects every
 # secure origin, but this list is kept explicit so the change stays reviewable.
@@ -245,6 +249,11 @@ class WebAuthDialog(QDialog):
         self.continue_button = QPushButton("Continue")
         self.continue_button.clicked.connect(self.submit)
         layout.addWidget(self.continue_button)
+        # rosec answers nothing while Bitwarden is locked, and it re-locks after
+        # a failed background sync, so the waiting state offers a direct unlock.
+        self.unlock_button = QPushButton("Unlock Bitwarden")
+        self.unlock_button.clicked.connect(self.unlock_provider)
+        layout.addWidget(self.unlock_button)
         cancel = QPushButton("Cancel")
         cancel.clicked.connect(self.reject)
         layout.addWidget(cancel)
@@ -271,6 +280,7 @@ class WebAuthDialog(QDialog):
         self.pin_confirm.clear()
         self.continue_button.hide()
         self.continue_button.setText("Continue")
+        self.unlock_button.hide()
         if state == "SelectAccount":
             self.accounts.clear()
             self.accounts.addItems(self.request.userNames())
@@ -306,8 +316,14 @@ class WebAuthDialog(QDialog):
             self.explanation.setText(
                 "Waiting for the security-key provider to respond.\n"
                 "If rosec displays an approval window, complete it there.\n"
+                "If nothing happens, Bitwarden is probably locked: unlock it, "
+                "then cancel and sign in with the passkey again.\n"
                 "You can cancel this request at any time."
             )
+            self.unlock_button.show()
+
+    def unlock_provider(self):
+        QProcess.startDetached("python3", [str(PASSKEY_MANAGER), "unlock-gui"])
 
     def submit(self):
         request = self.request
