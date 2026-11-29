@@ -120,6 +120,9 @@ sudo bash system/apply-webcam-default.sh
 # uinput group, reflector): see the script for details
 sudo bash system/apply-security-hardening.sh
 
+# faillock: 10 failures / 2 min lock, so stray failed sudo calls can't lock you out of hyprlock
+sudo bash system/apply-faillock.sh
+
 # SDDM theme
 sudo install -Dm644 system/sddm/theme.conf /usr/share/sddm/themes/sugar-candy/theme.conf
 

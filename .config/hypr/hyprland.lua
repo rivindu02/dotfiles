@@ -167,6 +167,8 @@ hl.config({
         background_color         = 0x000000,
         animate_manual_resizes   = false,
         vrr                      = 1,
+        -- Let a fresh hyprlock take over if the running one dies or hangs.
+        allow_session_lock_restore = true,
     },
 
     render = {
