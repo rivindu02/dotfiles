@@ -173,17 +173,20 @@ function y() {
   rm -f -- "$tmp"
 }
 
-# Mount <host>:<remote-dir> at ~/mnt/<host> over sshfs (only when not mounted), then open yazi.
+# Mount <host>:<remote-dir> at ~/mnt/<name> over sshfs (only when not mounted), then open yazi.
+# <name> is the optional third argument and defaults to <host>.
 # idmap=user maps remote file ownership to the local user, so git works inside the mount.
 sshmount() {
-  local host=$1 dir=$2 mnt=~/mnt/$1
+  local host=$1 dir=$2 mnt=~/mnt/${3:-$1}
   mkdir -p "$mnt"
   mountpoint -q "$mnt" || sshfs "$host:$dir" "$mnt" -o idmap=user,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3 || return
   yazi "$mnt"
 }
-entc()   { sshmount entc /home/ravindu; }
-jetson() { sshmount jetson /home/jetson; }
+entc()     { sshmount entc /home/ravindu; }
+entc_hdd() { sshmount entc /mnt/ravindu/rvk_HDD entc_hdd; }
+jetson()   { sshmount jetson /home/jetson; }
 alias entc-umount='fusermount3 -u ~/mnt/entc'
+alias entc_hdd-umount='fusermount3 -u ~/mnt/entc_hdd'
 alias jetson-umount='fusermount3 -u ~/mnt/jetson'
 
 
