@@ -359,6 +359,8 @@ A new Ghostty window auto-attaches to the tmux session `main` (IDE terminals suc
 |---|---|---|
 | **NetworkManager** (via `nm-applet`) | Wi-Fi/Ethernet. Random MAC per network is enabled | `nmcli dev wifi list`, `nmcli dev wifi connect "SSID" password "..."`, `nmtui` |
 | **systemd-resolved** | DNS: Quad9 over TLS, Tailscale MagicDNS for `*.ts.net` | `resolvectl status`, `resolvectl query example.com`, flush cache `resolvectl flush-caches` |
+| **Quad9 only** | Saved Wi-Fi/Ethernet profiles ignore the router's DNS (UOM excluded). Other captive portals won't redirect | `bash system/apply-quad9-only.sh` (`--dry-run` first); undo `bash ~/.local/state/quad9-only-rollback.sh`; new networks: `nmcli connection modify 'NAME' ipv4.ignore-auto-dns yes ipv6.ignore-auto-dns yes` |
+| **UOM Wireless portal** | Campus DNS only for `wlan.uom.lk` and the probe host `ping.archlinux.org` | Auto login tab in qutebrowser, or `:portal`; in Brave open `http://ping.archlinux.org/nm-check.txt` or `https://wlan.uom.lk/login.html`. Setup: `bash system/apply-uom-wireless-dns.sh 'PROFILE'`; [details](system/NetworkManager/UOM-WIRELESS.md) |
 | **nftables** | Firewall (default-deny inbound) | `sudo nft list table inet host_firewall`; open a port: edit `system/nftables/nftables.conf`, reinstall, then `sudo systemctl restart nftables` |
 | **tailscale** | Private mesh VPN between your devices | `tailscale status`, `tailscale ip`, `tailscale ping elgin`, send a file `tailscale file cp f.pdf phone:` (or `SUPER+U`); SSH over the tailnet: `ssh user@elgin` |
 | **openssh** | SSH client (no server running) | `ssh entc`, `ssh p1` (aliases in `~/.ssh/config`); copy files `scp`/`rsync`; keys `ssh-keygen -t ed25519` |
