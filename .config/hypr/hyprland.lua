@@ -337,7 +337,7 @@ local secondMod = "SUPER + SHIFT"
 
 -- Ghostty runs as one process, so "[workspace 2]" exec rules miss new windows; switch first instead.
 hl.bind(mainMod .. " + Q", function()
-    hl.dispatch(hl.dsp.focus({ workspace = 2 }))
+    hl.dispatch(hl.dsp.focus({ workspace = 1 }))
     hl.exec_cmd(terminal)
 end)
 hl.bind(mainMod .. " + B",     hl.dsp.exec_cmd(browser))
@@ -461,9 +461,9 @@ hl.on("window.open", function(win)
 end)
 
 -- Starting workspaces. Only applied when the window opens, so it can be moved freely after.
-hl.window_rule({ name = "browser-on-1",  match = { initial_class = "^(qutebrowser|org\\.qutebrowser\\.qutebrowser|brave-browser|firefox|chromium)$" }, workspace = "1" })
-hl.window_rule({ name = "spotify-on-10", match = { class = "^[Ss]potify$" },                 workspace = "10" }) -- SUPER+0
+hl.window_rule({ name = "browser-on-2",  match = { initial_class = "^(qutebrowser|org\\.qutebrowser\\.qutebrowser|brave-browser|firefox|chromium)$" }, workspace = "2" })
 hl.window_rule({ name = "obsidian-on-3", match = { initial_class = "^md\\.obsidian\\.Obsidian$" }, workspace = "3" })
+hl.window_rule({ name = "spotify-on-10", match = { class = "^[Ss]potify$" },                 workspace = "10" }) -- SUPER+0
 
 hl.window_rule({
 	-- Brave web apps: tell the app it is fullscreen (hides its top bar) but keep it tiled.
