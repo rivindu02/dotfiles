@@ -1,0 +1,21 @@
+[Unit]
+Description=Bitwarden passkeys for browsers (isolated rosec)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart="/usr/bin/python3" "/home/rivindu02/dotfiles/.config/qutebrowser/passkeys/manage.py" "serve"
+Environment="XDG_CONFIG_HOME=/home/rivindu02/.config"
+Environment="XDG_DATA_HOME=/home/rivindu02/.local/share"
+Environment="XDG_CACHE_HOME=/home/rivindu02/.cache"
+RuntimeDirectory=qutebrowser-bitwarden-passkeys
+RuntimeDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+LimitCORE=0
+
+[Install]
+WantedBy=graphical-session.target

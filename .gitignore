@@ -17,6 +17,8 @@
 **/.config/gh/hosts.yml
 **/.config/gcalcli/
 **/.local/share/keyrings/
+**/.config/qutebrowser-bitwarden-passkeys/
+**/.local/share/qutebrowser-bitwarden-passkeys/
 **/.claude/.credentials.json
 **/.codex/auth.json
 **/.gemini/oauth_creds.json
