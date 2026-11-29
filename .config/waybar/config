@@ -59,11 +59,12 @@
     "format": "{:%a %b %d  %I:%M %p}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
+      "first-day-of-week": 1,
       "format": {
         "today": "<span color='#75f1fa'><b>{}</b></span>"
       }
     },
-    "on-click": "/home/rivindu02/.local/bin/qute-webapp https://calendar.google.com/"
+    "on-click": "brave --profile-directory=Default --app-id=kjbdgfilnfhdoflbpgamdcdgpehopbep"
   },
   "memory": {
     "format": "󰍛 {}%",

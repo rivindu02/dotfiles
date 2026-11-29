@@ -74,14 +74,22 @@ class WebAppTests(unittest.TestCase):
             config = configparser.ConfigParser(interpolation=None)
             config.read(path)
             self.assertEqual(config["Desktop Entry"]["StartupWMClass"],
-                             "org.qutebrowser.webapps")
+                             "crx_" + path.name.removeprefix("brave-").removesuffix("-Default.desktop"))
             for section in config.sections():
                 if "Exec" not in config[section]:
                     continue
                 args = shlex.split(config[section]["Exec"])
-                self.assertEqual(args[0], str(Path.home() / ".local/bin/qute-webapp"))
-                self.assertEqual(len(args), 2)
-                self.assertTrue(args[1].startswith("https://"))
+                app_id = path.name.removeprefix("brave-").removesuffix("-Default.desktop")
+                self.assertEqual(args[:3], [
+                    "brave", "--profile-directory=Default",
+                    f"--app-id={app_id}",
+                ])
+                if section == "Desktop Entry":
+                    self.assertEqual(len(args), 3)
+                else:
+                    self.assertEqual(len(args), 4)
+                    self.assertTrue(args[3].startswith(
+                        "--app-launch-url-for-shortcuts-menu-item=https://www.youtube.com/"))
                 actions += 1
         self.assertEqual(actions, 10)
 

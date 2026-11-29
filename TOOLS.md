@@ -50,6 +50,7 @@ to the previous tab and `Ctrl+L` to the next; `Ctrl+Tab` still works.
 |---|---|
 | `SUPER + Q` | Terminal (Ghostty) |
 | `SUPER + B` | Selected browser (`~/.config/browser/default`, currently qutebrowser) |
+| `SUPER + SHIFT + B` | Brave |
 | `SUPER + E` | File manager (yazi in Ghostty) |
 | `SUPER + O` | Obsidian |
 | `SUPER + T` | Todoist |
@@ -94,7 +95,6 @@ to the previous tab and `Ctrl+L` to the next; `Ctrl+Tab` still works.
 | `SUPER + S` | Search DuckDuckGo / ChatGPT / Claude / YouTube |
 | `SUPER + I` | Private search in the selected browser |
 | `SUPER + W` | Open/create an Obsidian note ("writ") |
-| `SUPER + SHIFT + B` | Selected browser's bookmarks (qutebrowser or Brave) |
 | `SUPER + R` | New reminder ("remind me in 10 min to…") |
 | `SUPER + CTRL + R` | Cancel reminders |
 | `SUPER + U` | Tailscale menu (send files/clipboard to your devices) |
@@ -127,7 +127,7 @@ to the previous tab and `Ctrl+L` to the next; `Ctrl+Tab` still works.
 | `screenshot` | Region screenshot to `~/Pictures/Screenshots` + clipboard | `SUPER+SHIFT+S` |
 | `search`, `psearch` | Web search launchers (`SUPER+S`, `SUPER+I`) | |
 | `default-browser` | Shared browser launcher | Edit `~/.config/browser/default` to switch; `--print` shows the choice, `--private` opens a private window |
-| `bookmark` | Browser bookmarks (`SUPER+SHIFT+B`) | qutebrowser: native bookmarks page; Brave: Rofi launcher/adder (close Brave before adding) |
+| `bookmark` | Browser bookmarks (no keybinding; run `bookmark`) | qutebrowser: native bookmarks page; Brave: Rofi launcher/adder (close Brave before adding) |
 | `writ` | Obsidian note picker/creator (`SUPER+W`) | Notes live in `~/Documents/Notes` |
 | `bemoji-rofi` | Emoji picker (`SUPER+.`) | |
 | `gcalcli` | Google Calendar CLI wrapper | `gcalcli --config-folder ~/.config/gcalcli/gcalcli-personal agenda` |

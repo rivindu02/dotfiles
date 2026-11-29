@@ -368,7 +368,6 @@ hl.bind(mainMod .. " + period",     hl.dsp.exec_cmd(os.getenv("HOME") .. "/.loca
 hl.bind(secondMod .. " + S",  hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenshot"))
 hl.bind(secondMod .. " + T",  hl.dsp.exec_cmd("OCR4Linux --lang eng"))
 hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/writ"))
-hl.bind(secondMod .. " + B",          hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/bookmark"))
 hl.bind(mainMod .. " + I",          hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/psearch"))
 hl.bind(mainMod .. " + S",          hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/search"))
 hl.bind(secondMod .. " + R", hl.dsp.exec_cmd("voxtype record toggle"))

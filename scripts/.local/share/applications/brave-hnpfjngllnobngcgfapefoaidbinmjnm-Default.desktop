@@ -3,6 +3,6 @@ Version=1.0
 Terminal=false
 Type=Application
 Name=WhatsApp Web
-Exec=/home/rivindu02/.local/bin/qute-webapp "https://web.whatsapp.com/"
+Exec=brave --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm
 Icon=brave-hnpfjngllnobngcgfapefoaidbinmjnm-Default
-StartupWMClass=org.qutebrowser.webapps
+StartupWMClass=crx_hnpfjngllnobngcgfapefoaidbinmjnm
