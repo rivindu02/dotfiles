@@ -66,6 +66,9 @@ __pycache__/
 
 # Local mpv configuration snapshots
 .config/mpv/backups/
+# uosc ships macOS/Windows helpers; only ziggy-linux is used here (untracked in 37e48bf)
+.config/mpv/scripts/uosc/bin/ziggy-darwin
+.config/mpv/scripts/uosc/bin/ziggy-windows.exe
 
 # OS junk
 .DS_Store
