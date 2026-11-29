@@ -1,8 +1,8 @@
 # restic exclude patterns for backup-home ($HOME is expanded by restic).
 # A folder can also be skipped by creating an empty `.nobackup` file inside it.
 
-# Large, re-downloadable media
-$HOME/backup/Movies & Tv-Series
+# Existing backups and large, re-downloadable media
+$HOME/backup
 $HOME/Downloads
 
 # Caches, package stores, toolchains (all rebuildable)
