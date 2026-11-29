@@ -1,0 +1,40 @@
+# Quad9 Secure (threat blocking, DNSSEC validation, no ECS), DoH only.
+# Static IP-bearing stamps avoid plaintext DNS bootstrap and list downloads.
+# Stamps use system CA verification of Quad9 IP SANs (no expiring key pins).
+server_names = ['quad9-secure-v4', 'quad9-secure-v4-alt', 'quad9-secure-v6', 'quad9-secure-v6-alt']
+listen_addresses = ['127.0.0.1:53', '[::1]:53']
+ipv4_servers = true
+ipv6_servers = true
+dnscrypt_servers = false
+doh_servers = true
+odoh_servers = false
+require_dnssec = true
+require_nolog = true
+require_nofilter = false
+http3 = false
+timeout = 5000
+keepalive = 30
+bootstrap_resolvers = []
+ignore_system_dns = true
+netprobe_timeout = 60
+netprobe_address = '9.9.9.9:443,[2620:fe::fe]:443'
+block_ipv6 = false
+cache = true
+cache_size = 4096
+# Honor short authoritative TTLs, including DNSSEC validity periods.
+cache_min_ttl = 0
+cache_max_ttl = 86400
+cache_neg_min_ttl = 0
+cache_neg_max_ttl = 600
+
+# Generated from the documented Quad9 Secure IPs and HTTPS path. Each IP is its own TLS name.
+# Separate names avoid the proxy shared hostname cache overwriting IPv4 with IPv6.
+# Protocol 2 = DoH; properties 3 = DNSSEC + no logging, filtering permitted.
+[static.'quad9-secure-v4']
+stamp = 'sdns://AgMAAAAAAAAABzkuOS45LjkABzkuOS45LjkKL2Rucy1xdWVyeQ'
+[static.'quad9-secure-v4-alt']
+stamp = 'sdns://AgMAAAAAAAAADzE0OS4xMTIuMTEyLjExMgAPMTQ5LjExMi4xMTIuMTEyCi9kbnMtcXVlcnk'
+[static.'quad9-secure-v6']
+stamp = 'sdns://AgMAAAAAAAAADVsyNjIwOmZlOjpmZV0ADVsyNjIwOmZlOjpmZV0KL2Rucy1xdWVyeQ'
+[static.'quad9-secure-v6-alt']
+stamp = 'sdns://AgMAAAAAAAAADFsyNjIwOmZlOjo5XQAMWzI2MjA6ZmU6OjldCi9kbnMtcXVlcnk'
