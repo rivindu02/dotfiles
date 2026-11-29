@@ -29,7 +29,9 @@ cmake
 couchdb
 cups
 cups-pk-helper
+ddrescue
 distrobox
+dnscrypt-proxy
 docker
 docker-compose
 dotnet-sdk
@@ -137,6 +139,7 @@ rofi
 rofi-calc
 rsync
 rust
+rustdesk
 satty
 sbctl
 seahorse
@@ -154,6 +157,7 @@ swaync
 syntax-highlighting
 system-config-printer
 tailscale
+testdisk
 thunar
 tldr
 tmux

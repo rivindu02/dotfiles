@@ -37,7 +37,9 @@ python-screeninfo
 qdirstat
 quickshell-overview-git
 rofi-power-menu
-rustdesk
+rosec-bin
+rosec-provider-bitwarden-pm-bin
+rosec-uhid-bin
 spotify
 v4l2loopback-dc-dkms
 visual-studio-code-bin
