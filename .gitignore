@@ -13,6 +13,7 @@
 **/.config/rclone/rclone.conf
 **/.config/rclone/rclone.conf.old
 **/.config/rclone/rclone.conf.bak
+**/.config/voxtype/config.toml.bak
 **/.config/restic/password
 **/.config/gh/hosts.yml
 **/.config/gcalcli/
