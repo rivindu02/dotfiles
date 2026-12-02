@@ -298,7 +298,10 @@ config.bind(",b", browser_tools + " brave")
 # Preserve the built-in aliases (including :wq) and any saved user aliases.
 browser_aliases = dict(c.aliases)
 browser_aliases.update({
-    "portal": "open -t http://ping.archlinux.org/nm-check.txt",
+    # Open UoM's login page directly. An HTTP probe of ping.archlinux.org does
+    # not work here: archlinux.org sends HSTS, so qutebrowser upgrades the probe
+    # to HTTPS, which the campus portal cannot intercept.
+    "portal": "open -t https://wlan.uom.lk/login.html",
     "downloads": browser_tools + " downloads",
     "reader": browser_tools + " reader",
     "translate": browser_tools + " translate",

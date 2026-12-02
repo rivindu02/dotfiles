@@ -18,7 +18,11 @@ and brought to the front when login is needed again. If you close the login
 tab without signing in, it opens again after five minutes;
 private windows do not trigger checks. Only the connectivity probe uses HTTP;
 normal searches and certificate validation retain their usual settings.
-Use `:portal` to open an HTTP probe manually on UoM or another captive network.
+Use `:portal` to open UoM's login page (`https://wlan.uom.lk/login.html`)
+manually. It does not open an HTTP probe: archlinux.org sends HSTS, so
+qutebrowser upgrades `http://ping.archlinux.org` to HTTPS, which the portal
+cannot intercept. The background check is not affected, because it uses Qt's
+network stack, which ignores HSTS.
 
 qutebrowser does not refresh its ad-block lists by itself. `adblock_refresh.py`
 runs `:adblock-update` once, 15 seconds after startup, when the cached host
