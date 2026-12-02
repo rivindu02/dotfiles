@@ -110,11 +110,27 @@ def ask_password(password_prompt_invocation):
     master_pass = process.stdout.strip()
     if not master_pass:
         sys.exit(ExitCodes.SUCCESS)
-    return subprocess.check_output(
+    process = subprocess.run(
         ['bw', 'unlock', '--raw', '--passwordenv', 'BW_MASTERPASS'],
         env={**os.environ, 'BW_MASTERPASS': master_pass},
         text=True,
-    ).strip()
+        capture_output=True,
+    )
+    if process.returncode == 0:
+        return process.stdout.strip()
+    # bw checks the master password locally, then always contacts Bitwarden's
+    # server and crashes if that fails. Behind a captive portal (UoM before
+    # sign-in) the request hits the portal's certificate, so unlocking cannot
+    # work until the network is online. Show a short reason, not the traceback.
+    if 'decryption operation failed' in process.stderr:
+        reason = 'Wrong master password.'
+    elif 'FetchError' in process.stderr:
+        reason = ("Can't reach the Bitwarden server, so the vault can't unlock. "
+                  'Sign in to the Wi-Fi portal first, then retry.')
+    else:
+        reason = 'Could not unlock the vault. Run bw unlock in a terminal.'
+    qute_command('message-error ' + shlex.quote('Bitwarden: ' + reason))
+    sys.exit(ExitCodes.SUCCESS)
 
 
 def get_session_key(auto_lock, password_prompt_invocation):
