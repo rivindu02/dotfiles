@@ -305,4 +305,4 @@ unset _zsh_plugin _zsh_plugin_file
 alias codex='codex --no-daemon'
 
 # opencode
-export PATH=/home/rivindu02/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
