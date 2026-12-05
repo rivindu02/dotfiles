@@ -7,7 +7,6 @@ aws-session-manager-plugin
 bemoji
 bibata-cursor-theme
 brave-bin
-breezex-cursor-theme
 claude-desktop
 debtap
 droidcam
