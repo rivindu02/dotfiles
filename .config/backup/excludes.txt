@@ -26,6 +26,12 @@ $HOME/.venvs
 $HOME/.vscode/extensions
 $HOME/.ollama/models
 
+# Telegram: downloads live in ~/Downloads (excluded above); skip the media cache,
+# downloaded emoji and the app itself. tdata (login + settings) stays backed up.
+$HOME/.local/share/TelegramDesktop/tdata/user_data
+$HOME/.local/share/TelegramDesktop/tdata/emoji
+$HOME/Applications/Telegram
+
 # Per-project build/dependency folders, anywhere
 node_modules
 .venv
