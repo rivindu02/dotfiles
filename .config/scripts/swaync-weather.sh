@@ -71,6 +71,7 @@ fi
 [[ -z "$WEATHER_TEXT" ]] && WEATHER_TEXT="󰖑  Weather unavailable"
 
 # ── Patch swaync config ──────────────────────────────────────────
+before=$(cksum < "$SWAYNC_CONFIG")
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "$SWAYNC_CONFIG" "$WEATHER_TEXT" <<'PYEOF' || exit 1
 import sys
 from swaync_config import edit_config
@@ -89,5 +90,5 @@ with edit_config(config_path) as cfg:
         cfg["widgets"] = widgets
 PYEOF
 
-# ── Reload swaync ────────────────────────────────────────────────
-swaync-client --reload-config
+# ── Reload swaync (only on a real change, see gcal-widget.sh) ────────
+[[ "$(cksum < "$SWAYNC_CONFIG")" == "$before" ]] || swaync-client --reload-config

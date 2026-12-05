@@ -16,8 +16,10 @@ END=$(date -d '+3 days' '+%Y-%m-%d')
 # ── Fetch events ─────────────────────────────────────────────
 if ! RAW_EVENTS=$("${GCAL_PERSONAL[@]}" --refresh agenda --calendar '.*' \
     --nocolor --nodeclined --tsv "$TODAY" "$END"); then
+  # Exit 0: a dropped network is routine and the timer retries in a minute.
+  # Exiting 1 here logged ~130 "Failed to start" lines per boot and hid real failures.
   echo "Calendar fetch failed; keeping the last displayed agenda." >&2
-  exit 1
+  exit 0
 fi
 
 GCAL_STATE="${XDG_RUNTIME_DIR:-/tmp}"
@@ -84,6 +86,7 @@ DAY3_LABEL="$(date -d "$DAY3" '+%a %b %d')"
 
 # ── Patch swaync config ───────────────────────────────────────
 if command -v python3 &>/dev/null && [[ -f "$SWAYNC_CONFIG" ]]; then
+  before=$(cksum < "$SWAYNC_CONFIG")
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 - "$SWAYNC_CONFIG" "$DAY3_LABEL" "$total" << 'PYEOF'
 import sys, os
 from swaync_config import edit_config
@@ -134,5 +137,7 @@ with edit_config(config_path) as cfg:
     cfg["widgets"] = widgets
 PYEOF
 
-  swaync-client --reload-config
+  # Reload only on a real change: every reload leaks file descriptors in
+  # swaync 0.12.7, and a reload each minute crashed it about once a day.
+  [[ "$(cksum < "$SWAYNC_CONFIG")" == "$before" ]] || swaync-client --reload-config
 fi
