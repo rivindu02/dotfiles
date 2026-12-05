@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenSnitch UI (connection prompts + tray icon)
+Documentation=https://github.com/evilsocket/opensnitch/wiki
+PartOf=graphical-session.target
+After=graphical-session.target
+# Waits for the tray: without a StatusNotifier host the icon is missing.
+After=waybar.service
+
+[Service]
+# --background: start in the tray, no main window. Prompts still pop up.
+# PyQt5 app: use qt5ct (Fusion + Gruvbox Material palette, Papirus-Dark,
+# CaskaydiaMono) instead of the session-wide gtk3 theme, which renders it light.
+Environment=QT_QPA_PLATFORMTHEME=qt5ct
+ExecStart=/usr/bin/opensnitch-ui --background
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-05T12:00:00+05:30",
+  "updated": "2026-12-05T12:00:00+05:30",
+  "name": "001-allow-system-daemons",
+  "description": "DNS, time sync, Tailscale, NetworkManager, package managers, gpg keyserver, ssh, git, rclone, fwupd.",
+  "enabled": true,
+  "precedence": true,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "regexp",
+    "operand": "process.path",
+    "sensitive": false,
+    "data": "^(/usr/lib/systemd/systemd-(resolved|timesyncd)|/usr/bin/(tailscaled|NetworkManager|pacman|yay|dirmngr|ssh|rclone|git)|/usr/lib/git-core/git-remote-http|/usr/lib/fwupd/fwupd)$",
+    "list": []
+  }
+}

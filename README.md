@@ -125,6 +125,15 @@ sudo bash system/apply-hdd-no-uas.sh
 
 # LUKS header copy onto the backup HDD (HDD mounted)
 sudo bash system/apply-luks-header-backup.sh
+
+# linux-lts as fallback only: keep mainline linux as the default GRUB entry
+echo 'GRUB_TOP_LEVEL="/boot/vmlinuz-linux"' | sudo tee -a /etc/default/grub
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+# thermald, OpenSnitch (baseline allow rules), rfkill state saving off
+sudo systemctl enable --now thermald opensnitchd
+sudo install -Dm644 system/opensnitch/rules/*.json -t /etc/opensnitchd/rules/
+sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
 ```
 
 ## Backups

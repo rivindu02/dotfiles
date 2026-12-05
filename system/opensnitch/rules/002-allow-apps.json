@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-05T12:00:00+05:30",
+  "updated": "2026-12-05T12:00:00+05:30",
+  "name": "002-allow-apps",
+  "description": "Browsers and everyday apps (Brave, Firefox, Spotify, Obsidian/electron43, VS Code, Telegram, Claude Code, opencode).",
+  "enabled": true,
+  "precedence": true,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "regexp",
+    "operand": "process.path",
+    "sensitive": false,
+    "data": "^(/opt/brave-bin/brave|/usr/lib/firefox/firefox|/opt/spotify/spotify|/usr/lib/electron43/electron|/usr/share/code/code|/home/rivindu02/Applications/Telegram/Telegram|/home/rivindu02/\\.local/share/claude/versions/[0-9.]+|/usr/bin/opencode)$",
+    "list": []
+  }
+}

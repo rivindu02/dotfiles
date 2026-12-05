@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-05T12:00:00+05:30",
+  "updated": "2026-12-05T12:00:00+05:30",
+  "name": "000-allow-localhost-v6",
+  "description": "Anything to ::1.",
+  "enabled": true,
+  "precedence": true,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "simple",
+    "operand": "dest.ip",
+    "sensitive": false,
+    "data": "::1",
+    "list": []
+  }
+}

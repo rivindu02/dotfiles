@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-05T12:00:00+05:30",
+  "updated": "2026-12-05T12:00:00+05:30",
+  "name": "003-allow-qutebrowser",
+  "description": "qutebrowser runs as python3, so match its command line instead of the path (allowing python3 would allow every script).",
+  "enabled": true,
+  "precedence": true,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "regexp",
+    "operand": "process.command",
+    "sensitive": false,
+    "data": "^/usr/bin/python3(\\.[0-9]+)? /usr/bin/qutebrowser( |$)",
+    "list": []
+  }
+}

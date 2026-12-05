@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-05T12:00:00+05:30",
+  "updated": "2026-12-05T12:00:00+05:30",
+  "name": "000-allow-localhost-v4",
+  "description": "Anything to 127.0.0.0/8 (resolved stub, local servers, claude/opencode IPC).",
+  "enabled": true,
+  "precedence": true,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "network",
+    "operand": "dest.network",
+    "sensitive": false,
+    "data": "127.0.0.0/8",
+    "list": []
+  }
+}
