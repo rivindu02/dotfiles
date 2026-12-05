@@ -14,12 +14,21 @@ DAY3=$(date -d '+2 days' '+%Y-%m-%d')
 END=$(date -d '+3 days' '+%Y-%m-%d')
 
 # ── Fetch events ─────────────────────────────────────────────
+FETCH_ERR=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/gcal-widget.XXXXXX")
+trap 'rm -f "$FETCH_ERR"' EXIT
 if ! RAW_EVENTS=$("${GCAL_PERSONAL[@]}" --refresh agenda --calendar '.*' \
-    --nocolor --nodeclined --tsv "$TODAY" "$END"); then
-  # Exit 0: a dropped network is routine and the timer retries in a minute.
-  # Exiting 1 here logged ~130 "Failed to start" lines per boot and hid real failures.
-  echo "Calendar fetch failed; keeping the last displayed agenda." >&2
-  exit 0
+    --nocolor --nodeclined --tsv "$TODAY" "$END" 2>"$FETCH_ERR"); then
+  # A dropped network is routine and the timer retries in a minute: exit 0,
+  # or the journal fills with ~130 "Failed to start" lines per boot.
+  # Anything else (missing Python module, expired OAuth token, gcalcli bug)
+  # is a real break: show the error and exit 1 so the unit shows as failed.
+  if grep -qiE 'ServerNotFound|Unable to find the server|name resolution|Name or service not known|Network is unreachable|Connection(Error| refused| reset| aborted)|timed out|Timeout|RemoteDisconnected|TransportError|Max retries exceeded|SSL' "$FETCH_ERR"; then
+    echo "Calendar fetch failed (network); keeping the last displayed agenda." >&2
+    exit 0
+  fi
+  echo "Calendar fetch failed (not a network error):" >&2
+  tail -n 5 "$FETCH_ERR" >&2
+  exit 1
 fi
 
 GCAL_STATE="${XDG_RUNTIME_DIR:-/tmp}"
