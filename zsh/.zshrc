@@ -211,6 +211,9 @@ if command -v eza >/dev/null; then
   alias ll="eza -lh --git"
 fi
 
+# clear
+alias cls="clear"
+
 
 # ===========================================================
 # 7) Git productivity
@@ -234,6 +237,18 @@ alias python="python3"
 export NVM_DIR="$HOME/.nvm"
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+
+# SSH agent (gcr-ssh-agent.socket). environment.d sets it for systemd units;
+# shells started by Hyprland may not get it, so set it here too.
+[[ -z "$SSH_AUTH_SOCK" && -S "$XDG_RUNTIME_DIR/gcr/ssh" ]] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+
+# mise: per-project tool versions (node, java, python...) from mise.toml /
+# .tool-versions / .nvmrc. Activated after nvm, so a project's mise version
+# wins over nvm's default. Usage notes: Obsidian Learning/Tec_tips/New Apps (2026-12).
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+
+# direnv: load a project's .envrc on cd, unload on leave. Run `direnv allow` once per project.
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
 # nvim opeanings
 alias nv="nvim"
@@ -284,4 +299,10 @@ unset _zsh_plugin _zsh_plugin_file
 [[ -r "$HOME/.config/tmux/context.zsh" ]] && source "$HOME/.config/tmux/context.zsh"
 
 # Auto-attach tmux only in Ghostty, not in IDE or other terminals
-[[ -z "$TMUX" && -n "$GHOSTTY_RESOURCES_DIR" ]] && tmux new-session -A -s main
+[[ -z "$TMUX" && -n "$GHOSTTY_RESOURCES_DIR" && -o interactive && -t 0 && -t 1 ]] && tmux new-session -A -s main
+
+# Give Workmux hooks the tmux environment of each Codex session.
+alias codex='codex --no-daemon'
+
+# opencode
+export PATH=/home/rivindu02/.opencode/bin:$PATH
