@@ -11,8 +11,32 @@ SCRIPT_DIR=$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")
 SWAYNC_CONFIG="${SWAYNC_CONFIG:-$HOME/.config/swaync/config.json}"
 
 # ── Fetch weather for Home and University ─────────────────────────
-WEATHER_HOME_JSON=$(curl -sf --proto '=https' --max-time 8 "https://wttr.in/Veyangoda?format=j1" 2>/dev/null)
-WEATHER_UNI_JSON=$(curl -sf --proto '=https' --max-time 8 "https://wttr.in/Katubedda?format=j1" 2>/dev/null)
+# wttr.in often takes 5-8 s for Veyangoda, so the old 8 s limit made "Home"
+# show as unavailable. Fetch both places at once, allow 20 s with one retry,
+# and fall back to the last good answer (up to 3 hours old).
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/swaync-weather"
+mkdir -p "$CACHE_DIR"
+
+fetch_weather() {  # $1 = wttr.in location; writes $CACHE_DIR/$1.json on success
+    local tmp
+    tmp=$(mktemp "$CACHE_DIR/.$1.XXXXXX")
+    if curl -sf --proto '=https' --max-time 20 --retry 1 --retry-delay 2 \
+            "https://wttr.in/$1?format=j1" -o "$tmp" 2>/dev/null \
+            && python3 -c 'import json,sys; json.load(open(sys.argv[1]))["current_condition"][0]' "$tmp" 2>/dev/null; then
+        mv -f "$tmp" "$CACHE_DIR/$1.json"
+    else
+        rm -f "$tmp"
+    fi
+}
+
+cached_weather() {  # $1 = location; prints cached JSON if under 3 hours old
+    local f="$CACHE_DIR/$1.json"
+    [[ -n $(find "$f" -mmin -180 2>/dev/null) ]] && cat "$f"
+}
+
+fetch_weather Veyangoda & fetch_weather Katubedda & wait
+WEATHER_HOME_JSON=$(cached_weather Veyangoda)
+WEATHER_UNI_JSON=$(cached_weather Katubedda)
 
 if [[ -z "$WEATHER_HOME_JSON" ]] && [[ -z "$WEATHER_UNI_JSON" ]]; then
     WEATHER_TEXT="󰖑  Weather unavailable"
