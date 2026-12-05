@@ -1,7 +1,7 @@
 {
   "name": "120hz",
   "created_at": "2026-06-17T18:11:16.921970845Z",
-  "updated_at": "2026-10-08T19:38:17.527640199Z",
+  "updated_at": "2026-12-01T19:27:35.373708419Z",
   "outputs": [
     {
       "key": "samsung display corp.|0x416d",
@@ -48,43 +48,47 @@
       {
         "workspace": "2",
         "output_key": "samsung display corp.|0x416d",
-        "output_name": "eDP-1"
+        "output_name": "eDP-1",
+        "persistent": true
       },
       {
         "workspace": "3",
         "output_key": "samsung display corp.|0x416d",
-        "output_name": "eDP-1"
+        "output_name": "eDP-1",
+        "persistent": true
       },
       {
         "workspace": "4",
-        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "default": true
+        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "default": true,
+        "persistent": true
       },
       {
         "workspace": "5",
-        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0253802266"
+        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "persistent": true
       },
       {
         "workspace": "6",
-        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0253802266"
+        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0252600635"
       },
       {
         "workspace": "7",
-        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0253802266"
+        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0252600635"
       },
       {
         "workspace": "8",
-        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0253802266"
+        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0252600635"
       },
       {
         "workspace": "9",
-        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0253802266",
-        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0253802266"
+        "output_key": "desc:ViewSonic Corporation VA240A Series XZ0252600635",
+        "output_name": "desc:ViewSonic Corporation VA240A Series XZ0252600635"
       }
     ]
   },
