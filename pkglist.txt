@@ -30,6 +30,7 @@ couchdb
 cups
 cups-pk-helper
 ddrescue
+direnv
 distrobox
 dnscrypt-proxy
 docker
@@ -69,6 +70,7 @@ hyprlock
 hyprpolkitagent
 hyprsunset
 imagemagick
+informant
 inotify-tools
 intel-media-driver
 intel-ucode
@@ -84,12 +86,14 @@ libva-intel-driver
 linux
 linux-firmware
 linux-headers
+linux-lts
 lshw
 lua51
 luarocks
 lynis
 man-db
 maven
+mise
 mpv
 nano
 neovim
@@ -104,6 +108,7 @@ nwg-look
 obs-studio
 obsidian
 opencode
+opensnitch
 openssh
 pacman-contrib
 pamixer
@@ -158,6 +163,7 @@ syntax-highlighting
 system-config-printer
 tailscale
 testdisk
+thermald
 thunar
 tldr
 tmux
